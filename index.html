@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crush Closet JA | Shop • Slay • Repeat</title>
+
+    <!-- App & Home Screen Icon Metadata (Uses your uploaded Crush Closet logo) -->
+    <meta name="theme-color" content="#43056e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Crush Closet JA">
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" sizes="180x180" href="logo.jpeg">
+    <link rel="manifest" id="pwaManifestLink">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #ffffff;
+            color: #2b0742;
+            padding-bottom: 16px;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bg-purple-gloss {
+            background: linear-gradient(180deg, #9b2be8 0%, #610a9e 55%, #3a0363 100%);
+            box-shadow: 0 3px 10px rgba(88, 9, 143, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+        }
+        .bg-purple-gloss:hover {
+            background: linear-gradient(180deg, #ab3cf5 0%, #720eb8 55%, #48057a 100%);
+        }
+
+        .bg-pink-gloss {
+            background: linear-gradient(180deg, #ff4da6 0%, #e60073 55%, #b30059 100%);
+            box-shadow: 0 4px 14px rgba(230, 0, 115, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+        }
+        .bg-pink-gloss:hover {
+            background: linear-gradient(180deg, #ff66b3 0%, #f5007a 55%, #c70063 100%);
+        }
+
+        /* 1. TOP DEEP-PURPLE ANNOUNCEMENT BAR */
+        .announcement-bar {
+            background: linear-gradient(90deg, #43056e 0%, #630b9e 50%, #43056e 100%);
+            color: #ffffff;
+            padding: 6px 12px;
+        }
+        .announcement-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px 12px;
+        }
+        .announcement-items {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 4px 12px;
+            font-size: 11.5px;
+            font-weight: 500;
+        }
+        .announcement-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+        .social-icons-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .social-icon-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            color: #ffffff;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .social-icon-link:hover { transform: scale(1.12); opacity: 0.9; }
+
+        /* 2. MAIN STICKY HEADER */
+        .main-navbar {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            border-bottom: 2px solid #f0d4ff;
+            z-index: 200;
+            box-shadow: 0 3px 14px rgba(91, 9, 148, 0.08);
+        }
+        .header-row {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 7px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 12px;
+        }
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .logo-svg { width: 60px; height: 48px; flex-shrink: 0; }
+        .brand-wordmark {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+        }
+        .logo-crush {
+            font-family: 'Pacifico', cursive;
+            font-size: 29px;
+            background: linear-gradient(180deg, #9c27b0 0%, #5b0994 55%, #2a0147 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 0 #ffffff) drop-shadow(0 2px 3px rgba(88, 9, 143, 0.3));
+            line-height: 1.05;
+        }
+        .logo-closet-row {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            margin-top: -5px;
+        }
+        .logo-closet { font-family: 'Pacifico', cursive; font-size: 18px; color: #e60073; line-height: 1; }
+        .logo-ja { font-family: 'Pacifico', cursive; font-size: 17px; color: #e60073; line-height: 1; }
+
+        .nav-links-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 4px 6px;
+        }
+        .nav-tab {
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #37035c;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .nav-tab:hover { color: #e60073; }
+        .nav-tab.active {
+            background: linear-gradient(180deg, #ff3399 0%, #e60073 100%);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(230, 0, 115, 0.35);
+        }
+
+        .header-right-group { display: flex; align-items: center; gap: 10px; }
+        .header-search-pill {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 1.5px solid #c996eb;
+            border-radius: 999px;
+            padding: 5px 12px;
+            width: 205px;
+        }
+        .cart-icon-btn {
+            position: relative;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cart-badge-pill {
+            position: absolute;
+            top: -2px;
+            right: -5px;
+            background: #37035c;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 900px) {
+            .announcement-inner { justify-content: center; text-align: center; }
+            .header-row { padding: 6px 10px; gap: 6px; }
+            .brand-lockup { order: 1; }
+            .logo-svg { width: 46px; height: 37px; }
+            .logo-crush { font-size: 23px; }
+            .logo-closet { font-size: 15px; }
+            .logo-ja { font-size: 14px; }
+            .header-right-group { order: 2; flex: 1; justify-content: flex-end; min-width: 0; }
+            .header-search-pill { width: 100%; max-width: 190px; padding: 4px 10px; }
+            .nav-links-group { order: 3; width: 100%; justify-content: space-between; border-top: 1px solid #f5e3ff; padding-top: 5px; gap: 2px; }
+            .nav-tab { padding: 4px 10px; font-size: 12px; }
+        }
+
+        /* 3. BANNER */
+        .banner-display-section {
+            position: relative;
+            width: 100%;
+            background: linear-gradient(135deg, #f6e0ff 0%, #ffe6f5 100%);
+            border-bottom: 3px solid #e5a3ff;
+            cursor: pointer;
+            overflow: hidden;
+            display: block;
+        }
+        .banner-display-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 490px;
+            object-fit: cover;
+            object-position: center;
+        }
+        .banner-placeholder-box {
+            width: 100%;
+            min-height: 240px;
+            max-height: 360px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 36px 20px 44px;
+            background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f3c4ff 48%, #c77dff 100%);
+            color: #37035c;
+        }
+
+        /* 4. CATEGORY CARDS */
+        .showcase-row-wrapper {
+            max-width: 1280px;
+            margin: -18px auto 18px;
+            padding: 0 10px;
+            position: relative;
+            z-index: 15;
+        }
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        @media (min-width: 640px) { .showcase-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { .showcase-grid { grid-template-columns: repeat(6, 1fr); gap: 8px; } }
+
+        .category-showcase-card {
+            position: relative;
+            background: linear-gradient(180deg, #ff66c4 0%, #c74dff 55%, #7a12c7 100%);
+            border: 2px solid #ffffff;
+            outline: 2px solid #d455ff;
+            border-radius: 18px;
+            padding: 3px;
+            box-shadow: 0 6px 16px rgba(74, 6, 122, 0.22);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .category-showcase-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(255, 0, 127, 0.32);
+        }
+        .showcase-img-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1.06;
+            border-radius: 15px 15px 10px 10px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #f3c4ff 0%, #ffffff 100%);
+        }
+        .showcase-img-box img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+        .showcase-pill-label {
+            margin-top: 2px;
+            padding: 6px 8px 6px 10px;
+            border-radius: 10px 10px 15px 15px;
+            background: linear-gradient(180deg, #8e1ce0 0%, #56068f 55%, #34015c 100%);
+            box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            line-height: 1.08;
+            min-height: 40px;
+        }
+        .showcase-arrow-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #4d0582;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: normal;
+            font-size: 13px;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 5. TRUST BADGES BAR */
+        .trust-section {
+            max-width: 1260px;
+            margin: 12px auto 20px;
+            padding: 0 12px;
+        }
+        .trust-box {
+            background: #ffffff;
+            border: 1.5px solid #e6b8ff;
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(91, 9, 148, 0.05);
+        }
+
+        /* 6. TROPICAL FOOTER */
+        .tropical-footer {
+            position: relative;
+            background: linear-gradient(135deg, #290147 0%, #5b0994 50%, #320452 100%);
+            border-top: 3px solid #d966ff;
+            color: #ffffff;
+            padding: 24px 20px;
+            overflow: hidden;
+        }
+        .tropical-footer::before {
+            content: "🌺";
+            position: absolute;
+            left: -6px;
+            bottom: -14px;
+            font-size: 74px;
+            pointer-events: none;
+        }
+        .tropical-footer::after {
+            content: "🌺";
+            position: absolute;
+            right: -6px;
+            bottom: -14px;
+            font-size: 74px;
+            pointer-events: none;
+        }
+
+        /* SHOP VIEW */
+        .shop-filter-wrap {
+            max-width: 1260px;
+            margin: 14px auto 10px;
+            padding: 0 12px;
+        }
+        .filter-menu {
+            display: flex;
+            flex-wrap: wrap;
+            background: #ffffff;
+            padding: 8px 10px;
+            border-radius: 18px;
+            border: 1.5px solid #e6b8ff;
+            box-shadow: 0 4px 14px rgba(91, 9, 148, 0.08);
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border: 1px solid #f0d4ff;
+            background: #fdf9ff;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            color: #37035c;
+            transition: 0.2s;
+        }
+        .filter-btn.active {
+            background: linear-gradient(180deg, #9124de 0%, #5b0994 55%, #37035c 100%);
+            border-color: #5b0994;
+            color: #ffffff;
+        }
+
+        .product-grid {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 6px 12px 18px;
+        }
+        @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(5, 1fr); gap: 14px; } }
+
+        .product-card {
+            background: #ffffff;
+            border: 1.5px solid #e6b8ff;
+            border-radius: 16px;
+            padding: 7px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(91, 9, 148, 0.06);
+            animation: fadeInUp 0.3s ease forwards;
+        }
+        .product-image-wrap {
+            position: relative;
+            width: 100%;
+            padding-top: 106%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f3d9ff 0%, #ffe6f3 100%);
+            cursor: pointer;
+        }
+        .product-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.25s ease;
+        }
+        .product-image-wrap:hover .product-image { transform: scale(1.03); }
+        .multi-photo-badge {
+            position: absolute;
+            bottom: 7px;
+            left: 7px;
+            background: rgba(55, 3, 92, 0.84);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .like-pill-btn {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            height: 28px;
+            padding: 0 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid #e6b8ff;
+            color: #5b0994;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(55, 3, 92, 0.14);
+            transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+            z-index: 2;
+        }
+        .like-pill-btn:hover { transform: scale(1.06); }
+        .like-pill-btn.liked {
+            background: #fff0f7;
+            border-color: #ff4da6;
+            color: #e60073;
+        }
+
+        .product-info {
+            padding: 8px 4px 4px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+            text-align: center;
+        }
+        .product-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2b0742;
+            line-height: 1.25;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+        .color-tags-preview {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #7c5c91;
+            margin-bottom: 4px;
+        }
+        .price-display {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ff007f;
+            margin-bottom: 7px;
+        }
+        .add-cart-pill {
+            width: 94%;
+            margin: 0 auto;
+            padding: 7px 10px;
+            border-radius: 999px;
+            border: none;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        /* ACCOUNT VIEW */
+        #account-page-view {
+            max-width: 480px;
+            margin: 24px auto;
+            padding: 0 14px 28px;
+            animation: fadeInUp 0.25s ease;
+        }
+        .account-card {
+            background: #ffffff;
+            border: 2px solid #e6b8ff;
+            border-radius: 22px;
+            padding: 22px 20px;
+            box-shadow: 0 8px 24px rgba(91, 9, 148, 0.09);
+        }
+        .account-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            background: #f8ebff;
+            padding: 4px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        .account-tab-btn {
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #450473;
+            background: transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .account-tab-btn.active {
+            background: linear-gradient(180deg, #ff3399 0%, #e60073 100%);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(230, 0, 115, 0.3);
+        }
+        .account-field-group { margin-bottom: 13px; }
+        .account-label { display: block; font-size: 11.5px; font-weight: 700; color: #450473; margin-bottom: 4px; }
+        .account-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #d8a8f5;
+            background: #fdf9ff;
+            font-size: 13px;
+            color: #2b0742;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .account-input:focus { border-color: #e60073; background: #ffffff; }
+        .account-status-msg {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .account-status-msg.error { display: block; background: #fff0f6; border: 1px solid #ff99c8; color: #c70059; }
+
+        /* PRODUCT GALLERY + SIZE + COLOR MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(34, 2, 56, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 12px;
+            overflow-y: auto;
+        }
+        .modal-content {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 22px;
+            border: 2px solid #e5b8f4;
+            padding: 18px 20px 22px;
+            animation: fadeInUp 0.25s ease;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .modal-title { font-size: 17px; font-weight: 800; color: #450473; }
+        .close-modal-btn {
+            background: #f7e6ff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            color: #5b0994;
+            flex-shrink: 0;
+        }
+
+        /* Scrollable Front & Back Image Slider */
+        .gallery-stage-wrap {
+            position: relative;
+            background: linear-gradient(135deg, #f8ebff 0%, #fff0f7 100%);
+            border: 1.5px solid #e6b8ff;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .gallery-scroll-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+        .gallery-scroll-track::-webkit-scrollbar { display: none; }
+        .gallery-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            aspect-ratio: 4 / 3.4;
+            scroll-snap-align: start;
+            position: relative;
+        }
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid #e6b8ff;
+            background: rgba(255, 255, 255, 0.94);
+            color: #37035c;
+            font-weight: 900;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(55, 3, 92, 0.2);
+            z-index: 3;
+        }
+        .gallery-nav-btn.prev { left: 8px; }
+        .gallery-nav-btn.next { right: 8px; }
+        .gallery-caption-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 12px;
+            background: #fdf9ff;
+            border-top: 1px solid #f0d4ff;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #5b0994;
+        }
+
+        /* Step 1: Size & Step 2: Color */
+        .option-block {
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1.5px solid #f0d4ff;
+            background: #fdf9ff;
+            transition: opacity 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .option-block.step-locked {
+            opacity: 0.55;
+            background: #faf7fc;
+        }
+        .option-block.step-active {
+            border-color: #ff4da6;
+            background: #fff5fa;
+        }
+        .option-heading {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #450473;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .option-picked-value {
+            color: #e60073;
+            font-weight: 800;
+        }
+        .size-options-grid,
+        .color-options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .size-btn,
+        .color-choice-btn {
+            min-width: 60px;
+            padding: 8px 14px;
+            border: 1.5px solid #e5b8f4;
+            background: #ffffff;
+            color: #450473;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .size-btn.selected,
+        .color-choice-btn.selected {
+            background: linear-gradient(180deg, #ff3399 0%, #e60073 100%);
+            border-color: #e60073;
+            color: #ffffff;
+            box-shadow: 0 3px 9px rgba(230, 0, 115, 0.28);
+        }
+        .step-hint-text {
+            font-size: 11px;
+            font-weight: 600;
+            color: #8b68a3;
+            margin-top: 6px;
+        }
+
+        /* CART DASHBOARD */
+        #cart-dashboard { display: none; padding: 20px 14px; max-width: 640px; margin: 0 auto; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #e6b8ff; padding-bottom: 12px; }
+        .dashboard-items-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .dashboard-item-card {
+            background: #ffffff;
+            border: 1.5px solid #e6b8ff;
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .dashboard-item-img { width: 58px; height: 58px; object-fit: cover; border-radius: 10px; }
+        .dashboard-item-info { flex-grow: 1; }
+        .dashboard-item-title { font-weight: 700; font-size: 13px; color: #2b0742; }
+        .dashboard-item-meta { color: #6e468a; font-size: 11px; font-weight: 600; margin-top: 2px; }
+        .dashboard-item-price { color: #ff007f; font-weight: 800; font-size: 13.5px; margin-top: 2px; }
+        .dashboard-remove-btn { background: #fff0f7; border: none; color: #ff007f; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 17px; }
+        .cart-summary-box {
+            background: #ffffff;
+            border: 2px dashed #ff4da6;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dashboard-whatsapp-btn {
+            background: linear-gradient(180deg, #2ee673 0%, #1ebe5b 100%);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .empty-dashboard { text-align: center; color: #7c5c91; font-size: 13.5px; padding: 36px 0; }
+        .back-home-btn { color: #fff; border: none; padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TOP PURPLE ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <div class="announcement-inner">
+            <div class="announcement-items">
+                <span class="announcement-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Fashion
+                </span>
+                <span class="announcement-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Beauty
+                </span>
+                <span class="announcement-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Confidence
+                </span>
+                <span class="announcement-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    All in One Place!
+                </span>
+            </div>
+
+            <div class="social-icons-wrap">
+                <span>Social Media:</span>
+                <a href="https://www.instagram.com/crush_closet_ja/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram" title="Instagram">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#ffffff"/>
+                        <circle cx="12" cy="12" r="4.2" stroke="#43056e" stroke-width="2.1"/>
+                        <circle cx="17.3" cy="6.7" r="1.3" fill="#43056e"/>
+                    </svg>
+                </a>
+                <a href="https://www.tiktok.com/@crush_closet_ja" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="TikTok" title="TikTok">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff">
+                        <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0115.54 3h-3.09v12.4a2.592 2.592 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/search/top?q=Crush%20closet%20JA" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook" title="Facebook">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" fill="#ffffff"/>
+                        <path d="M13.3 18v-5.3h1.8l.3-2.1h-2.1V9.3c0-.6.2-1 1.1-1h1.1V6.4c-.2 0-.9-.1-1.6-.1-1.6 0-2.7 1-2.7 2.8v1.5H9.4v2.1h1.8V18h2.1z" fill="#43056e"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MAIN STICKY HEADER -->
+    <header class="main-navbar">
+        <div class="header-row">
+            <a href="#" onclick="switchPage('home'); return false;" class="brand-lockup">
+                <svg class="logo-svg" viewBox="0 0 84 68" fill="none">
+                    <defs>
+                        <linearGradient id="pinkCrownGrad" x1="42" y1="6" x2="42" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ff80bf"/>
+                            <stop offset="55%" stop-color="#ff007f"/>
+                            <stop offset="100%" stop-color="#a80054"/>
+                        </linearGradient>
+                        <linearGradient id="purpleHangerGrad" x1="12" y1="30" x2="72" y2="58" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#9c27b0"/>
+                            <stop offset="50%" stop-color="#5b0994"/>
+                            <stop offset="100%" stop-color="#270142"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M26 14L31 27H53L58 14L48 21L42 10L36 21L26 14Z" fill="url(#pinkCrownGrad)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+                    <circle cx="25.5" cy="12.5" r="2.3" fill="#ff3399"/>
+                    <circle cx="34" cy="10" r="2" fill="#ff3399"/>
+                    <circle cx="42" cy="8.5" r="2.6" fill="#ff3399"/>
+                    <circle cx="50" cy="10" r="2" fill="#ff3399"/>
+                    <circle cx="58.5" cy="12.5" r="2.3" fill="#ff3399"/>
+                    <path d="M42 27.5V31.5L12 49.5C9.2 51.2 10.4 55.5 13.8 55.5H70.2C73.6 55.5 74.8 51.2 72 49.5L42 31.5" stroke="url(#purpleHangerGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 51.5H68" stroke="#e0a3ff" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+                </svg>
+
+                <div class="brand-wordmark">
+                    <span class="logo-crush">Crush</span>
+                    <div class="logo-closet-row">
+                        <span class="logo-closet">Closet</span>
+                        <span class="logo-ja">JA</span>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="nav-links-group">
+                <button id="navHomeBtn" onclick="switchPage('home')" class="nav-tab active">Home</button>
+                <button id="navShopBtn" onclick="switchPage('shop', 'all')" class="nav-tab">
+                    Shop
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <button id="navAccountBtn" onclick="switchPage('account')" class="nav-tab">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span id="navAccountLabel">Account</span>
+                </button>
+                <a href="https://wa.me/18763047407" target="_blank" class="nav-tab">Contact Us</a>
+            </nav>
+
+            <div class="header-right-group">
+                <div class="header-search-pill focus-within:border-pink-500">
+                    <input type="text" id="productSearchInput" oninput="handleSearchInput(this.value)" placeholder="Search products..." class="bg-transparent text-xs text-purple-950 placeholder-purple-400 outline-none w-full">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#37035c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 ml-1">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                    </svg>
+                </div>
+
+                <button onclick="openCartDashboard()" class="cart-icon-btn" title="View Bag">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#37035c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="20" r="1.5"></circle>
+                        <circle cx="18" cy="20" r="1.5"></circle>
+                        <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"></path>
+                    </svg>
+                    <span id="header-cart-count" class="cart-badge-pill">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- HOMEPAGE VIEW                                             -->
+    <!-- ========================================================= -->
+    <div id="home-page-view">
+        <section class="banner-display-section" onclick="switchPage('shop', 'all')" role="button" tabindex="0" aria-label="Shop Banner - Click to open Shop" onkeydown="if(event.key==='Enter'||event.key===' '){switchPage('shop','all');}">
+            <img src="banner.jpg" id="mainStoreBanner" class="banner-display-img" alt="Crush Closet JA Banner - Tap to Shop"
+                 onerror="this.onerror=null; this.src='hero1.jpg'; this.onerror=function(){this.style.display='none'; document.getElementById('bannerPlaceholderSlot').style.display='flex';};">
+            <div id="bannerPlaceholderSlot" class="banner-placeholder-box">
+                <div class="inline-flex items-center gap-2 bg-white/90 border border-purple-300 px-4 py-1.5 rounded-full text-xs font-extrabold text-purple-900 shadow-sm mb-2">
+                    🖼️ BANNER DISPLAY AREA (<code class="text-pink-600">banner.jpg</code>)
+                </div>
+                <p class="text-sm sm:text-base font-bold text-purple-950">Place your <span class="text-pink-600">banner.jpg</span> image here</p>
+                <span class="mt-3 inline-flex items-center gap-1.5 bg-pink-gloss text-white text-xs font-bold px-5 py-2 rounded-full">
+                    🛒 Tap Banner to Open Shop →
+                </span>
+            </div>
+        </section>
+
+        <section class="showcase-row-wrapper">
+            <div class="showcase-grid">
+                <div class="category-showcase-card" onclick="switchPage('shop', '3piece')">
+                    <div class="showcase-img-box">
+                        <img src="cat-batsuit.jpg" alt="3-Piece" onerror="this.onerror=null; this.src='bathsuit1.png'; this.onerror=function(){this.src='https://placehold.co/300x320/f3c4ff/37035c?text=3-Piece';};">
+                    </div>
+                    <div class="showcase-pill-label">
+                        <span>3-Piece</span>
+                        <span class="showcase-arrow-circle">➔</span>
+                    </div>
+                </div>
+
+                <div class="category-showcase-card" onclick="switchPage('shop', 'jewelry')">
+                    <div class="showcase-img-box">
+                        <img src="cat-jewelry.jpg" alt="Jewelry" onerror="this.onerror=null; this.src='jewelry1.png'; this.onerror=function(){this.src='https://placehold.co/300x320/f3c4ff/37035c?text=Jewelry';};">
+                    </div>
+                    <div class="showcase-pill-label">
+                        <span>Jewelry</span>
+                        <span class="showcase-arrow-circle">➔</span>
+                    </div>
+                </div>
+
+                <div class="category-showcase-card" onclick="switchPage('shop', 'cologne')">
+                    <div class="showcase-img-box">
+                        <img src="cat-cologne.jpg" alt="Cologne" onerror="this.onerror=null; this.src='cologne1.png'; this.onerror=function(){this.src='https://placehold.co/300x320/f3c4ff/37035c?text=Cologne';};">
+                    </div>
+                    <div class="showcase-pill-label">
+                        <span>Cologne</span>
+                        <span class="showcase-arrow-circle">➔</span>
+                    </div>
+                </div>
+
+                <div class="category-showcase-card" onclick="switchPage('shop', 'bikini')">
+                    <div class="showcase-img-box">
+                        <img src="cat-bikini.jpg" alt="Bikini" onerror="this.onerror=null; this.src='bikini2.png'; this.onerror=function(){this.src='https://placehold.co/300x320/f3c4ff/37035c?text=Bikini';};">
+                    </div>
+                    <div class="showcase-pill-label">
+                        <span>Bikini</span>
+                        <span class="showcase-arrow-circle">➔</span>
+                    </div>
+                </div>
+
+                <div class="category-showcase-card" onclick="switchPage('shop', 'coverup')">
+                    <div class="showcase-img-box">
+                        <img src="cat-coverup.jpg" alt="Cover Up" onerror="this.onerror=null; this.src='coverup1.png'; this.onerror=function(){this.src='https://placehold.co/300x320/f3c4ff/37035c?text=Cover+Up';};">
+                    </div>
+                    <div class="showcase-pill-label">
+                        <span>Cover Up</span>
+                        <span class="showcase-arrow-circle">➔</span>
+                    </div>
+                </div>
+
+                <div class="category-showcase-card" onclick="switchPage('shop', 'tubetop')">
+                    <div class="showcase-img-box">
+                        <img src="cat-tubetop.jpg" alt="Tube Top" onerror="this.onerror=null; this.src='tubetop1.png'; this.onerror=function(){this.src='https://placehold.co/300x320/f3c4ff/37035c?text=Tube+Top';};">
+                    </div>
+                    <div class="showcase-pill-label">
+                        <span>Tube Top</span>
+                        <span class="showcase-arrow-circle">➔</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-section">
+            <div class="flex flex-col lg:flex-row items-center gap-4">
+                <div class="trust-box flex-1 w-full" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="flex items-center gap-2.5 border-r border-purple-100 pr-2">
+                        <span class="text-2xl text-purple-800">💎</span>
+                        <div class="text-xs font-extrabold text-purple-950 leading-tight">Trendy<br>Styles</div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl text-purple-800">💜</span>
+                        <div class="text-xs font-extrabold text-purple-950 leading-tight">100%<br>Satisfaction</div>
+                    </div>
+                </div>
+
+                <div class="brush-sticker text-center px-6 py-3 shrink-0">
+                    <span class="text-base sm:text-lg text-purple-950">Shop Smart. Shop Crush Closet JA! ♥</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="tropical-footer">
+            <div class="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+                <div class="flex-1 text-center">
+                    <h2 style="font-family:'Pacifico',cursive;" class="text-2xl sm:text-4xl text-white drop-shadow mb-1">
+                        Welcome to Crush Closet JA ♡
+                    </h2>
+                    <p class="text-[11px] sm:text-xs tracking-[0.28em] text-pink-200 uppercase font-semibold">
+                        FASHION &nbsp;•&nbsp; BEAUTY &nbsp;•&nbsp; LIFESTYLE
+                    </p>
+                </div>
+                <button onclick="switchPage('shop', 'all')" class="bg-pink-gloss text-white font-bold px-7 py-2.5 rounded-full text-sm flex items-center gap-2 shrink-0">
+                    <span>🛒</span>
+                    <span style="font-family:'Pacifico',cursive;">Shop Now</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SHOP VIEW                                                 -->
+    <!-- ========================================================= -->
+    <div id="shop-page-view" style="display: none;">
+        <div class="max-w-[1260px] mx-auto px-3 pt-4 pb-1 flex items-center justify-between">
+            <div>
+                <h1 style="font-family:'Pacifico',cursive;" class="text-2xl sm:text-3xl text-purple-950">Shop</h1>
+                <p class="text-xs text-purple-700 font-medium">Click any item to scroll Front &amp; Back photos, pick Size, then pick Color</p>
+            </div>
+            <button onclick="switchPage('home')" class="bg-purple-gloss text-white text-xs font-bold px-4 py-2 rounded-full">← Home</button>
+        </div>
+        <div class="shop-filter-wrap">
+            <div class="filter-menu">
+                <button class="filter-btn active" data-cat="all" onclick="filterShopCategory('all', this)">All Products</button>
+                <button class="filter-btn" data-cat="3piece" onclick="filterShopCategory('3piece', this)">🩱 3-Piece</button>
+                <button class="filter-btn" data-cat="jewelry" onclick="filterShopCategory('jewelry', this)">💎 Jewelry</button>
+                <button class="filter-btn" data-cat="cologne" onclick="filterShopCategory('cologne', this)">🧴 Cologne</button>
+                <button class="filter-btn" data-cat="bikini" onclick="filterShopCategory('bikini', this)">👙 Bikinis</button>
+                <button class="filter-btn" data-cat="coverup" onclick="filterShopCategory('coverup', this)">👘 Cover Up</button>
+                <button class="filter-btn" data-cat="tubetop" onclick="filterShopCategory('tubetop', this)">👚 Tube Tops</button>
+            </div>
+        </div>
+
+        <div id="product-display" class="product-grid"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ACCOUNT VIEW                                              -->
+    <!-- ========================================================= -->
+    <div id="account-page-view" style="display: none;">
+        <div class="flex items-center justify-between mb-3">
+            <h1 style="font-family:'Pacifico',cursive;" class="text-2xl text-purple-950">Customer Account</h1>
+            <button onclick="switchPage('home')" class="bg-purple-gloss text-white text-xs font-bold px-4 py-1.5 rounded-full">← Home</button>
+        </div>
+
+        <div id="accountAuthBox" class="account-card">
+            <div class="account-tabs">
+                <button type="button" id="tabSignInBtn" class="account-tab-btn active" onclick="setAccountAuthMode('login')">Sign In</button>
+                <button type="button" id="tabRegisterBtn" class="account-tab-btn" onclick="setAccountAuthMode('register')">Create Account</button>
+            </div>
+
+            <div id="accountStatusMsg" class="account-status-msg"></div>
+
+            <form id="loginAccountForm" onsubmit="handleAccountLogin(event)">
+                <div class="account-field-group">
+                    <label class="account-label" for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" class="account-input" placeholder="Enter your username" required>
+                </div>
+                <div class="account-field-group">
+                    <label class="account-label" for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="account-input" placeholder="you@example.com" required>
+                </div>
+                <div class="account-field-group">
+                    <label class="account-label" for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="account-input" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="w-full bg-pink-gloss text-white font-bold py-3 rounded-full text-xs uppercase tracking-wider mt-2">
+                    Sign In
+                </button>
+            </form>
+
+            <form id="registerAccountForm" style="display: none;" onsubmit="handleAccountRegister(event)">
+                <div class="account-field-group">
+                    <label class="account-label" for="regUsername">Username</label>
+                    <input type="text" id="regUsername" class="account-input" placeholder="Choose a username" required>
+                </div>
+                <div class="account-field-group">
+                    <label class="account-label" for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" class="account-input" placeholder="you@example.com" required>
+                </div>
+                <div class="account-field-group">
+                    <label class="account-label" for="regPassword">Password</label>
+                    <input type="password" id="regPassword" class="account-input" placeholder="Create a password (min. 6 characters)" minlength="6" required>
+                </div>
+                <button type="submit" class="w-full bg-purple-gloss text-white font-bold py-3 rounded-full text-xs uppercase tracking-wider mt-2">
+                    Create Account
+                </button>
+            </form>
+        </div>
+
+        <div id="accountProfileBox" class="account-card" style="display: none;">
+            <div class="flex items-center gap-3 pb-4 mb-4 border-b border-purple-100">
+                <div class="w-12 h-12 rounded-full bg-pink-gloss text-white font-extrabold text-lg flex items-center justify-center shrink-0" id="profileAvatarInitial">
+                    U
+                </div>
+                <div class="min-w-0">
+                    <div class="text-base font-extrabold text-purple-950 truncate" id="profileUsernameDisplay">Username</div>
+                    <div class="text-xs text-purple-600 truncate" id="profileEmailDisplay">email@example.com</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-4">
+                <button onclick="switchPage('shop', 'all')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl p-3 text-left transition">
+                    <div class="text-xs font-extrabold text-purple-950">🛍️ Shop Styles</div>
+                    <div class="text-[11px] text-purple-600">Browse all collections</div>
+                </button>
+                <button onclick="openCartDashboard()" class="bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-xl p-3 text-left transition">
+                    <div class="text-xs font-extrabold text-purple-950">🛒 View Bag (<span id="profileBagCount">0</span>)</div>
+                    <div class="text-[11px] text-pink-600">Checkout via WhatsApp</div>
+                </button>
+            </div>
+
+            <button onclick="handleAccountLogout()" class="w-full border-2 border-purple-300 text-purple-900 hover:bg-purple-50 font-bold py-2.5 rounded-full text-xs uppercase tracking-wider">
+                Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CART DASHBOARD VIEW                                       -->
+    <!-- ========================================================= -->
+    <div id="cart-dashboard">
+        <div class="dashboard-header">
+            <h2 class="font-extrabold text-base text-purple-950">Shopping Bag (<span id="dashboard-cart-count">0</span>)</h2>
+            <button class="back-home-btn bg-purple-gloss" onclick="returnFromCart()">← Back</button>
+        </div>
+
+        <div class="dashboard-items-list" id="dashboardItemsList"></div>
+
+        <div class="cart-summary-box" id="cartSummaryBox">
+            <div style="font-weight: 800; text-transform: uppercase; font-size: 12.5px; color: #450473;">Total</div>
+            <div style="font-size: 18px; font-weight: 800; color: #ff007f;" id="cartTotalDisplay">$0 JMD</div>
+        </div>
+
+        <div id="dashboardActions" class="flex flex-col gap-2">
+            <button class="dashboard-whatsapp-btn" onclick="checkoutWhatsApp()">💬 Checkout via WhatsApp</button>
+            <button class="text-purple-600 text-xs underline py-1" onclick="clearCart()">Clear All Items</button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PRODUCT GALLERY + STEP 1 SIZE + STEP 2 COLOR MODAL        -->
+    <!-- ========================================================= -->
+    <div class="modal-overlay" id="sizeModal" onclick="if(event.target===this) closeSizeModal();">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div id="modalProductTitle" class="modal-title"></div>
+                    <div id="modalProductPrice" class="text-pink-600 font-extrabold text-base"></div>
+                </div>
+                <button class="close-modal-btn" onclick="closeSizeModal()">&times;</button>
+            </div>
+
+            <!-- Scrollable Front & Back Image Slider -->
+            <div class="gallery-stage-wrap">
+                <button type="button" class="gallery-nav-btn prev" onclick="stepGallerySlide(-1)" aria-label="Previous photo">‹</button>
+                <div id="galleryScrollTrack" class="gallery-scroll-track" onscroll="handleGalleryScroll()"></div>
+                <button type="button" class="gallery-nav-btn next" onclick="stepGallerySlide(1)" aria-label="Next photo">›</button>
+                <div class="gallery-caption-bar">
+                    <span id="gallerySlideCaption">Front Image</span>
+                    <span id="gallerySlideCounter">1 / 2</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Click Size -->
+            <div class="option-block step-active" id="modalSizeSection">
+                <div class="option-heading">
+                    <span>STEP 1: CLICK SIZE</span>
+                    <span id="selectedSizeLabel" class="option-picked-value">Choose a size</span>
+                </div>
+                <div class="size-options-grid" id="sizeOptionsGrid"></div>
+            </div>
+
+            <!-- Step 2: Click Color (Unlocks right after customer clicks a size) -->
+            <div class="option-block step-locked" id="modalColorSection">
+                <div class="option-heading">
+                    <span>STEP 2: CLICK COLOR</span>
+                    <span id="selectedColorLabel" class="option-picked-value">Pick size first</span>
+                </div>
+                <div class="color-options-grid" id="colorOptionsGrid"></div>
+                <div id="colorStepHint" class="step-hint-text">Tap a size above first, then tap the color you want.</div>
+            </div>
+
+            <button id="confirmAddCartBtn" class="w-full bg-pink-gloss text-white font-bold py-3 rounded-full uppercase text-xs" onclick="confirmAddToCart()">
+                🛒 Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           EASY PRODUCT LIST — EDIT ONLY THIS LIST!
+           For each item, just fill in:
+             category:   'bikini', '3piece', 'jewelry', 'cologne', 'coverup', or 'tubetop'
+             name:       "Item Name"
+             price:      "4,500"
+             frontImage: "front.png"
+             backImage:  "back.png"
+             sizes:      ["S", "M", "L"]
+             colors:     ["Purple", "Pink", "Black"]
+        ===================================================================== */
+        let products = [
+            {
+                category: "bikini",
+                name: "Sexy Bikini",
+                price: "4,000",
+                frontImage: "bikini1.png",
+                backImage: "bikini1-back.png",
+                sizes: ["S", "M", "L"],
+                colors: ["White", "Pink"]
+            },
+            {
+                category: "bikini",
+                name: "Gold Circle Triangle Tie-Up Bikini Set",
+                price: "4,000",
+                frontImage: "bikini2.png",
+                backImage: "bikini2-back.png",
+                sizes: ["S", "M", "L"],
+                colors: ["Coffee Brown"]
+            },
+            {
+                category: "jewelry",
+                name: "Luxury Jewelry Set",
+                price: "5,500",
+                frontImage: "jewelry1.png",
+                backImage: "jewelry2.png",
+                sizes: ["One Size"],
+                colors: ["Gold", "Silver", "Rose Gold"]
+            },
+            {
+                category: "cologne",
+                name: "Crush Perfume (For Her)",
+                price: "6,200",
+                frontImage: "cologne1.png",
+                backImage: "cologne2.png",
+                sizes: ["50ml", "100ml"],
+                colors: ["Pink", "Purple"]
+            },
+            {
+                category: "coverup",
+                name: "Cover Up",
+                price: "6,800",
+                frontImage: "coverup1.png",
+                backImage: "cat-coverup.jpg",
+                sizes: ["S", "M", "L"],
+                colors: ["Purple", "Pink", "Black"]
+            },
+            {
+                category: "tubetop",
+                name: "Tube Top",
+                price: "3,200",
+                frontImage: "tubetop1.png",
+                backImage: "cat-tubetop.jpg",
+                sizes: ["S", "M", "L"],
+                colors: ["White", "Pink", "Black"]
+            },
+            {
+                category: "3piece",
+                name: "3-Piece Set",
+                price: "5,500",
+                frontImage: "bathsuit1.png",
+                backImage: "cat-batsuit.jpg",
+                sizes: ["S", "M", "L"],
+                colors: ["Black", "Purple", "Pink"]
+            },
+            {
+                category: "jewelry",
+                name: "Gold Hoop Earrings",
+                price: "2,400",
+                frontImage: "jewelry2.png",
+                backImage: "jewelry1.png",
+                sizes: ["One Size"],
+                colors: ["Gold", "Silver"]
+            },
+            {
+                category: "cologne",
+                name: "Royal Man Cologne",
+                price: "6,200",
+                frontImage: "cologne2.png",
+                backImage: "cologne1.png",
+                sizes: ["50ml", "100ml"],
+                colors: ["Purple", "Black"]
+            }
+        ];
+
+        /* ================= APP ICON & WEB MANIFEST REGISTRATION ================= */
+        function setupAppIcons() {
+            const img = new Image();
+            img.onload = () => applyIconUrl('logo.jpeg');
+            img.onerror = () => applyIconUrl('IMG_4996.jpeg');
+            img.src = 'logo.jpeg';
+        }
+
+        function applyIconUrl(iconFile) {
+            const absoluteIconUrl = new URL(iconFile, window.location.href).href;
+            document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(link => {
+                link.href = absoluteIconUrl;
+            });
+
+            const manifest = {
+                name: 'Crush Closet JA',
+                short_name: 'Crush Closet',
+                start_url: window.location.href,
+                display: 'standalone',
+                background_color: '#000000',
+                theme_color: '#43056e',
+                icons: [
+                    { src: absoluteIconUrl, sizes: '192x192', type: 'image/jpeg' },
+                    { src: absoluteIconUrl, sizes: '512x512', type: 'image/jpeg' }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const manifestLink = document.getElementById('pwaManifestLink');
+            if (manifestLink) {
+                manifestLink.href = URL.createObjectURL(blob);
+            }
+        }
+
+        let cart = JSON.parse(localStorage.getItem('cc_cart')) || [];
+        let registeredAccounts = JSON.parse(localStorage.getItem('cc_accounts')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('cc_current_user')) || null;
+
+        const LIKE_NAMESPACE = 'crush-closet-ja-store-likes';
+        let userLikedIds = JSON.parse(localStorage.getItem('cc_user_liked_ids')) || [];
+        let productLikeCounts = JSON.parse(localStorage.getItem('cc_cached_like_counts')) || {};
+
+        let activeItemForModal = null;
+        let selectedSize = '';
+        let selectedColor = '';
+        let currentSlideIndex = 0;
+        let currentActivePage = 'home';
+        let currentShopCategory = 'all';
+
+        function getProductId(item, index) {
+            return item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + index;
+        }
+
+        function getPlaceholderUrl(text, bg = 'f3d9ff') {
+            return `https://placehold.co/360x400/${bg}/37035c?text=${encodeURIComponent(text)}`;
+        }
+
+        /* ================= SHARED PUBLIC LIKE COUNTERS ================= */
+        async function fetchAllProductLikes() {
+            await Promise.all(products.map(async (item, idx) => {
+                const pid = getProductId(item, idx);
+                try {
+                    const res = await fetch(`https://api.counterapi.dev/v1/${LIKE_NAMESPACE}/${pid}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (typeof data.count === 'number') productLikeCounts[pid] = data.count;
+                    } else if (res.status === 404) {
+                        productLikeCounts[pid] = productLikeCounts[pid] || 0;
+                    }
+                } catch (err) {}
+                updateLikeBadgeDOM(pid);
+            }));
+            localStorage.setItem('cc_cached_like_counts', JSON.stringify(productLikeCounts));
+        }
+
+        function updateLikeBadgeDOM(pid) {
+            const countEl = document.getElementById(`like-count-${pid}`);
+            const btnEl = document.getElementById(`like-btn-${pid}`);
+            const heartEl = document.getElementById(`like-heart-${pid}`);
+            const isLiked = userLikedIds.includes(pid);
+            const count = productLikeCounts[pid] || 0;
+
+            if (countEl) countEl.textContent = count;
+            if (btnEl) btnEl.classList.toggle('liked', isLiked);
+            if (heartEl) heartEl.textContent = isLiked ? '♥' : '♡';
+        }
+
+        async function handleProductLike(event, pid) {
+            event.stopPropagation();
+            if (userLikedIds.includes(pid)) return;
+
+            userLikedIds.push(pid);
+            localStorage.setItem('cc_user_liked_ids', JSON.stringify(userLikedIds));
+
+            productLikeCounts[pid] = (productLikeCounts[pid] || 0) + 1;
+            updateLikeBadgeDOM(pid);
+
+            try {
+                const res = await fetch(`https://api.counterapi.dev/v1/${LIKE_NAMESPACE}/${pid}/up`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (typeof data.count === 'number') {
+                        productLikeCounts[pid] = data.count;
+                        localStorage.setItem('cc_cached_like_counts', JSON.stringify(productLikeCounts));
+                        updateLikeBadgeDOM(pid);
+                    }
+                }
+            } catch (err) {
+                localStorage.setItem('cc_cached_like_counts', JSON.stringify(productLikeCounts));
+            }
+        }
+
+        function switchPage(page, category = 'all') {
+            currentActivePage = page;
+            document.getElementById('home-page-view').style.display = (page === 'home') ? 'block' : 'none';
+            document.getElementById('shop-page-view').style.display = (page === 'shop') ? 'block' : 'none';
+            document.getElementById('account-page-view').style.display = (page === 'account') ? 'block' : 'none';
+            document.getElementById('cart-dashboard').style.display = (page === 'cart') ? 'block' : 'none';
+
+            document.getElementById('navHomeBtn').classList.toggle('active', page === 'home');
+            document.getElementById('navShopBtn').classList.toggle('active', page === 'shop');
+            document.getElementById('navAccountBtn').classList.toggle('active', page === 'account');
+
+            if (page === 'shop') {
+                const targetBtn = document.querySelector(`.filter-btn[data-cat="${category}"]`) || document.querySelector('.filter-btn[data-cat="all"]');
+                filterShopCategory(category, targetBtn);
+                fetchAllProductLikes();
+            }
+            if (page === 'account') {
+                renderAccountState();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ================= ACCOUNT SYSTEM ================= */
+        function setAccountAuthMode(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('tabSignInBtn').classList.toggle('active', isLogin);
+            document.getElementById('tabRegisterBtn').classList.toggle('active', !isLogin);
+            document.getElementById('loginAccountForm').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('registerAccountForm').style.display = isLogin ? 'none' : 'block';
+            clearAccountMessage();
+        }
+
+        function showAccountMessage(text, type) {
+            const box = document.getElementById('accountStatusMsg');
+            box.textContent = text;
+            box.className = `account-status-msg ${type}`;
+        }
+
+        function clearAccountMessage() {
+            const box = document.getElementById('accountStatusMsg');
+            box.textContent = '';
+            box.className = 'account-status-msg';
+        }
+
+        function handleAccountRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const password = document.getElementById('regPassword').value;
+
+            if (!username || !email || !password) {
+                showAccountMessage('Please enter username, email, and password.', 'error');
+                return;
+            }
+            if (registeredAccounts.some(acc => acc.email === email)) {
+                showAccountMessage('An account with this email already exists. Please sign in.', 'error');
+                return;
+            }
+            if (registeredAccounts.some(acc => acc.username.toLowerCase() === username.toLowerCase())) {
+                showAccountMessage('That username is already taken. Choose another one.', 'error');
+                return;
+            }
+
+            const newUser = { username, email, password };
+            registeredAccounts.push(newUser);
+            localStorage.setItem('cc_accounts', JSON.stringify(registeredAccounts));
+
+            currentUser = { username: newUser.username, email: newUser.email };
+            localStorage.setItem('cc_current_user', JSON.stringify(currentUser));
+
+            document.getElementById('registerAccountForm').reset();
+            renderAccountState();
+        }
+
+        function handleAccountLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            const matched = registeredAccounts.find(acc =>
+                acc.username.toLowerCase() === username.toLowerCase() &&
+                acc.email === email &&
+                acc.password === password
+            );
+
+            if (!matched) {
+                showAccountMessage('Invalid username, email, or password. Please check your details or create an account.', 'error');
+                return;
+            }
+
+            currentUser = { username: matched.username, email: matched.email };
+            localStorage.setItem('cc_current_user', JSON.stringify(currentUser));
+
+            document.getElementById('loginAccountForm').reset();
+            renderAccountState();
+        }
+
+        function handleAccountLogout() {
+            currentUser = null;
+            localStorage.removeItem('cc_current_user');
+            clearAccountMessage();
+            setAccountAuthMode('login');
+            renderAccountState();
+        }
+
+        function renderAccountState() {
+            const navLabel = document.getElementById('navAccountLabel');
+            const authBox = document.getElementById('accountAuthBox');
+            const profileBox = document.getElementById('accountProfileBox');
+
+            if (currentUser && currentUser.username) {
+                navLabel.textContent = currentUser.username;
+                authBox.style.display = 'none';
+                profileBox.style.display = 'block';
+                document.getElementById('profileUsernameDisplay').textContent = currentUser.username;
+                document.getElementById('profileEmailDisplay').textContent = currentUser.email;
+                document.getElementById('profileAvatarInitial').textContent = currentUser.username.charAt(0).toUpperCase();
+                document.getElementById('profileBagCount').textContent = cart.length;
+            } else {
+                navLabel.textContent = 'Account';
+                authBox.style.display = 'block';
+                profileBox.style.display = 'none';
+            }
+        }
+
+        /* ================= SHOP, GALLERY & CART ================= */
+        function renderProductGrid(items) {
+            const container = document.getElementById('product-display');
+            container.innerHTML = '';
+
+            if (items.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center text-xs text-purple-700 font-semibold py-12">No products found matching your search.</div>`;
+                return;
+            }
+
+            items.forEach(item => {
+                const realIdx = products.indexOf(item);
+                const pid = getProductId(item, realIdx);
+                const isLiked = userLikedIds.includes(pid);
+                const likeCount = productLikeCounts[pid] || 0;
+                const fallbackUrl = getPlaceholderUrl(item.name);
+                const hasBack = Boolean(item.backImage && item.backImage.trim() !== '');
+                const validColors = (item.colors || []).filter(c => c && c.trim() !== '');
+                const colorsText = validColors.length ? validColors.join(' • ') : '';
+
+                const card = document.createElement('div');
+                card.className = 'product-card';
+
+                card.innerHTML = `
+                    <div class="product-image-wrap" onclick="openSizeModal(${realIdx})">
+                        <img src="${item.frontImage}" class="product-image" alt="${item.name}" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                        <button id="like-btn-${pid}" class="like-pill-btn ${isLiked ? 'liked' : ''}" onclick="handleProductLike(event, '${pid}')" title="Like this item">
+                            <span id="like-heart-${pid}" class="like-heart-icon">${isLiked ? '♥' : '♡'}</span>
+                            <span id="like-count-${pid}">${likeCount}</span>
+                        </button>
+                        ${hasBack ? '<span class="multi-photo-badge">Front &amp; Back</span>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title" onclick="openSizeModal(${realIdx})">${item.name}</div>
+                        <div>
+                            ${colorsText ? `<div class="color-tags-preview">${colorsText}</div>` : ''}
+                            <div class="price-display">$${item.price} JMD</div>
+                            <button class="add-cart-pill bg-purple-gloss" onclick="openSizeModal(${realIdx})">
+                                <span>🛒</span> Select Size &amp; Color
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterShopCategory(category, btn) {
+            currentShopCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const filtered = (category === 'all')
+                ? products
+                : products.filter(p => p.category === category);
+
+            renderProductGrid(filtered);
+        }
+
+        function handleSearchInput(val) {
+            const q = val.trim().toLowerCase();
+            if (currentActivePage !== 'shop') {
+                switchPage('shop', 'all');
+            }
+            if (!q) {
+                const filtered = (currentShopCategory === 'all')
+                    ? products
+                    : products.filter(p => p.category === currentShopCategory);
+                renderProductGrid(filtered);
+                return;
+            }
+            const matches = products.filter(item =>
+                item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)
+            );
+            renderProductGrid(matches);
+        }
+
+        function getActiveSlides() {
+            if (!activeItemForModal) return [];
+            const slides = [
+                {
+                    src: activeItemForModal.frontImage,
+                    fallback: getPlaceholderUrl(activeItemForModal.name + ' (Front)', 'f3d9ff'),
+                    label: 'Front Image'
+                }
+            ];
+            if (activeItemForModal.backImage && activeItemForModal.backImage.trim() !== '') {
+                slides.push({
+                    src: activeItemForModal.backImage,
+                    fallback: getPlaceholderUrl(activeItemForModal.name + ' (Back)', 'ffd6eb'),
+                    label: 'Back Image'
+                });
+            }
+            return slides;
+        }
+
+        function openSizeModal(index) {
+            activeItemForModal = products[index];
+            selectedSize = '';
+            selectedColor = '';
+            currentSlideIndex = 0;
+
+            document.getElementById('modalProductTitle').innerText = activeItemForModal.name;
+            document.getElementById('modalProductPrice').innerText = `$${activeItemForModal.price} JMD`;
+
+            renderGallerySlides();
+            renderSizeOptions();
+            renderColorOptions();
+            updateStepUI();
+
+            document.getElementById('sizeModal').style.display = 'flex';
+            setTimeout(() => goToGallerySlide(0, false), 10);
+        }
+
+        function renderGallerySlides() {
+            const slides = getActiveSlides();
+            const track = document.getElementById('galleryScrollTrack');
+
+            track.innerHTML = slides.map((s) => `
+                <div class="gallery-slide">
+                    <img src="${s.src}" alt="${s.label}" onerror="this.onerror=null; this.src='${s.fallback}';">
+                </div>
+            `).join('');
+
+            updateGalleryCaption(slides);
+        }
+
+        function updateGalleryCaption(slides) {
+            const list = slides || getActiveSlides();
+            const current = list[currentSlideIndex] || list[0];
+            document.getElementById('gallerySlideCaption').textContent = current ? current.label : 'Front Image';
+            document.getElementById('gallerySlideCounter').textContent = `${currentSlideIndex + 1} / ${list.length}`;
+        }
+
+        function goToGallerySlide(index, smooth = true) {
+            const slides = getActiveSlides();
+            if (!slides.length) return;
+            currentSlideIndex = ((index % slides.length) + slides.length) % slides.length;
+            const track = document.getElementById('galleryScrollTrack');
+            track.scrollTo({ left: currentSlideIndex * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+            updateGalleryCaption(slides);
+        }
+
+        function stepGallerySlide(delta) {
+            goToGallerySlide(currentSlideIndex + delta, true);
+        }
+
+        function handleGalleryScroll() {
+            const track = document.getElementById('galleryScrollTrack');
+            if (!track.clientWidth) return;
+            const slides = getActiveSlides();
+            const idx = Math.round(track.scrollLeft / track.clientWidth);
+            if (idx >= 0 && idx < slides.length && idx !== currentSlideIndex) {
+                currentSlideIndex = idx;
+                updateGalleryCaption(slides);
+            }
+        }
+
+        function renderSizeOptions() {
+            const grid = document.getElementById('sizeOptionsGrid');
+            grid.innerHTML = (activeItemForModal.sizes || []).map((s) => `
+                <button type="button" class="size-btn ${s === selectedSize ? 'selected' : ''}" onclick="selectSizeOption('${s}')">${s}</button>
+            `).join('');
+        }
+
+        function renderColorOptions() {
+            const grid = document.getElementById('colorOptionsGrid');
+            const colors = (activeItemForModal.colors || []).filter(c => c && c.trim() !== '');
+            grid.innerHTML = colors.map((c) => `
+                <button type="button" class="color-choice-btn ${c === selectedColor ? 'selected' : ''}" onclick="selectColorOption('${c}')">${c}</button>
+            `).join('');
+        }
+
+        function updateStepUI() {
+            const sizeSection = document.getElementById('modalSizeSection');
+            const colorSection = document.getElementById('modalColorSection');
+            const sizeLabel = document.getElementById('selectedSizeLabel');
+            const colorLabel = document.getElementById('selectedColorLabel');
+            const hint = document.getElementById('colorStepHint');
+
+            sizeLabel.textContent = selectedSize ? selectedSize : 'Choose a size';
+
+            if (!selectedSize) {
+                sizeSection.classList.add('step-active');
+                colorSection.classList.add('step-locked');
+                colorSection.classList.remove('step-active');
+                colorLabel.textContent = 'Pick size first';
+                hint.textContent = 'Tap a size above first, then tap the color you want.';
+            } else {
+                sizeSection.classList.remove('step-active');
+                colorSection.classList.remove('step-locked');
+                colorSection.classList.add('step-active');
+                colorLabel.textContent = selectedColor ? selectedColor : 'Choose a color';
+                hint.textContent = selectedColor
+                    ? `Selected: Size ${selectedSize} • Color ${selectedColor}`
+                    : 'Now tap the color you want!';
+            }
+        }
+
+        function selectSizeOption(size) {
+            selectedSize = size;
+            renderSizeOptions();
+            updateStepUI();
+        }
+
+        function selectColorOption(color) {
+            if (!selectedSize) {
+                const sizeSection = document.getElementById('modalSizeSection');
+                sizeSection.style.outline = '2px solid #e60073';
+                setTimeout(() => { sizeSection.style.outline = 'none'; }, 500);
+                return;
+            }
+            selectedColor = color;
+            renderColorOptions();
+            updateStepUI();
+        }
+
+        function closeSizeModal() {
+            document.getElementById('sizeModal').style.display = 'none';
+        }
+
+        function confirmAddToCart() {
+            if (!activeItemForModal) return;
+
+            const validColors = (activeItemForModal.colors || []).filter(c => c && c.trim() !== '');
+
+            if (!selectedSize) {
+                alert('Please click a size first.');
+                return;
+            }
+            if (validColors.length && !selectedColor) {
+                alert('Now please click the color you want.');
+                return;
+            }
+
+            cart.push({
+                name: activeItemForModal.name,
+                price: activeItemForModal.price,
+                size: selectedSize,
+                color: selectedColor || 'Standard',
+                image: activeItemForModal.frontImage,
+                fallback: getPlaceholderUrl(activeItemForModal.name)
+            });
+            localStorage.setItem('cc_cart', JSON.stringify(cart));
+            updateCartUI();
+            closeSizeModal();
+        }
+
+        function calculateCartTotal() {
+            return cart.reduce((total, item) => total + (parseFloat(item.price.replace(/,/g, '')) || 0), 0);
+        }
+
+        function updateCartUI() {
+            document.getElementById('header-cart-count').innerText = cart.length;
+            document.getElementById('dashboard-cart-count').innerText = cart.length;
+            const profileBag = document.getElementById('profileBagCount');
+            if (profileBag) profileBag.innerText = cart.length;
+
+            const listContainer = document.getElementById('dashboardItemsList');
+            const summaryBox = document.getElementById('cartSummaryBox');
+            const actionsContainer = document.getElementById('dashboardActions');
+            listContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                listContainer.innerHTML = `<div class="empty-dashboard">Your Crush Closet JA bag is currently empty.</div>`;
+                summaryBox.style.display = 'none';
+                actionsContainer.style.display = 'none';
+                return;
+            }
+
+            summaryBox.style.display = 'flex';
+            actionsContainer.style.display = 'flex';
+
+            cart.forEach((item, idx) => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'dashboard-item-card';
+                itemCard.innerHTML = `
+                    <img src="${item.image}" class="dashboard-item-img" onerror="this.src='${item.fallback}';">
+                    <div class="dashboard-item-info">
+                        <div class="dashboard-item-title">${item.name}</div>
+                        <div class="dashboard-item-meta">Size: ${item.size} &bull; Color: ${item.color || 'Standard'}</div>
+                        <div class="dashboard-item-price">$${item.price} JMD</div>
+                    </div>
+                    <button class="dashboard-remove-btn" onclick="removeCartItem(${idx})">&times;</button>
+                `;
+                listContainer.appendChild(itemCard);
+            });
+
+            document.getElementById('cartTotalDisplay').innerText = `$${calculateCartTotal().toLocaleString()} JMD`;
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cc_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function openCartDashboard() {
+            updateCartUI();
+            switchPage('cart');
+        }
+
+        function returnFromCart() {
+            switchPage('home');
+        }
+
+        function clearCart() {
+            cart = [];
+            localStorage.removeItem('cc_cart');
+            updateCartUI();
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+            let totalVal = calculateCartTotal().toLocaleString();
+            let itemList = cart.map(i => `• ${i.name} | Size: ${i.size} | Color: ${i.color || 'Standard'} — $${i.price} JMD`).join("\n");
+            let customerHeader = (currentUser && currentUser.username)
+                ? `Customer: ${currentUser.username} (${currentUser.email})\n\n`
+                : '';
+            let msg = `Crush Closet JA Order:\n\n${customerHeader}${itemList}\n\n*Total Amount:* $${totalVal} JMD`;
+            window.open("https://wa.me/18763047407?text=" + encodeURIComponent(msg));
+        }
+
+        window.onload = () => {
+            setupAppIcons();
+            renderAccountState();
+            updateCartUI();
+            fetchAllProductLikes();
+            switchPage('home');
+        };
+    </script>
+</body>
+</html>
